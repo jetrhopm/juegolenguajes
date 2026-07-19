@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0c0a1f">
+  <title>La Mazmorra del Código</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=rework-1">
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <!-- ====================== ENCABEZADO / HUD ====================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">λ</span>
+      <div>
+        <h1>La Mazmorra</h1>
+        <p>del Código · Lógica RPG</p>
+      </div>
+    </div>
+    <span id="mode-pill" class="pill pill-train">Modo entrenamiento</span>
+  </header>
+
+  <section class="hud">
+    <div class="hud-rank">
+      <span class="hud-rank-name" id="hud-rank">Aprendiz</span>
+      <small id="hud-rank-label">Niveles 1-8</small>
+      <div class="rankbar"><div id="hud-rankbar" class="rankbar-fill"></div></div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-ico">✦</span><b id="hud-xp">0</b><small>XP</small></div>
+      <div class="stat"><span class="stat-ico">🪙</span><b id="hud-coins">0</b><small>monedas</small></div>
+      <button class="stat stat-btn" onclick="openLevelPicker()" title="Mirar y elegir niveles">🗺️<small>niveles</small></button>
+      <button class="stat stat-btn" onclick="openRoadmapPanel()" title="Ruta de temas y rangos">🧭<small>ruta</small></button>
+      <button class="stat stat-btn" onclick="toggleRpgPanel()" title="Modo RPG (vista previa)">🎮<small>RPG</small></button>
+    </div>
+  </section>
+
+  <!-- ====================== DIFICULTAD ====================== -->
+  <section class="diffbar">
+    <span class="diffbar-label">Dificultad</span>
+    <div class="diffbar-seg">
+      <button data-d="facil"   onclick="setGameDifficulty('facil')"   title="Te doy 5 opciones; una es la correcta">😊 Fácil</button>
+      <button data-d="normal"  onclick="setGameDifficulty('normal')"  title="3 opciones + 'Otra'. La correcta a veces NO está: tú decides si escribirla">🤔 Normal</button>
+      <button data-d="medio"   onclick="setGameDifficulty('medio')"   class="on" title="Escribes tu respuesta">✍️ Medio</button>
+      <button data-d="dificil" onclick="setGameDifficulty('dificil')" title="Sin pistas ni explicación: solo tu ingenio">😈 Difícil</button>
+    </div>
+  </section>
+
+  <!-- ====================== ESCENARIO ====================== -->
+  <main id="stage" class="stage"></main>
+
+  <!-- ====================== BARRA DE COMANDOS ====================== -->
+  <nav id="command-bar" class="command-bar"></nav>
+
+  <div class="cmd-line">
+    <span class="cmd-prompt">⌨</span>
+    <input id="cmd-input" type="text" placeholder="Escribe un comando: pista · explícalo · ruta · siguiente · subir nivel · modo examen…">
+  </div>
+
+  <footer class="footer">
+    <button class="link" onclick="openLevelPicker()">🗺️ Mirar niveles</button>
+    <span>·</span>
+    <button class="link" onclick="openLangPicker()">🌐 Cambiar lenguaje</button>
+    <span>·</span>
+    <button class="link" onclick="openRoadmapPanel()">🧭 Ruta</button>
+    <span>·</span>
+    <button class="link" onclick="toggleRpgPanel()">🎮 Modo RPG</button>
+  </footer>
+
+  <!-- Overlays -->
+  <div id="toasts" class="toasts"></div>
+  <div id="modal" class="modal" onclick="if(event.target===this)closeModal()"></div>
+
+  <!-- Confeti (RPG feel). Si el CDN no carga, el juego sigue funcionando. -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/exercises.js?v=rework-1"></script>
+  <script src="js/c-level2.js"></script>
+  <script src="js/c-level3.js"></script>
+  <script src="js/sims-loops.js"></script>
+  <script src="js/c-level4.js"></script>
+  <script src="js/c-level5.js"></script>
+  <script src="js/c-level6.js"></script>
+  <script src="js/c-level7.js"></script>
+  <script src="js/c-level8.js"></script>
+  <script src="js/c-level9.js"></script>
+  <script src="js/c-level10.js"></script>
+  <script src="js/c-level11.js"></script>
+  <script src="js/sims-recursion.js"></script>
+  <script src="js/c-level12.js"></script>
+  <script src="js/c-level13.js"></script>
+  <script src="js/c-level14.js"></script>
+  <script src="js/c-level15.js"></script>
+  <script src="js/c-level16.js"></script>
+  <script src="js/c-level17.js"></script>
+  <script src="js/c-level18.js"></script>
+  <script src="js/c-level19.js"></script>
+  <script src="js/c-level20.js"></script>
+  <script src="js/lang-java.js"></script>
+  <script src="js/java-level2.js"></script>
+  <script src="js/java-level3.js"></script>
+  <script src="js/java-level4.js"></script>
+  <script src="js/java-level5.js"></script>
+  <script src="js/java-level6.js"></script>
+  <script src="js/java-level7.js"></script>
+  <script src="js/java-level8.js"></script>
+  <script src="js/java-level9.js"></script>
+  <script src="js/java-level10.js"></script>
+  <script src="js/java-level11.js"></script>
+  <script src="js/sims-recursion-java.js"></script>
+  <script src="js/java-level12.js"></script>
+  <script src="js/java-level13.js"></script>
+  <script src="js/java-level14.js"></script>
+  <script src="js/java-level15.js"></script>
+  <script src="js/java-level16.js"></script>
+  <script src="js/java-level17.js"></script>
+  <script src="js/java-level18.js"></script>
+  <script src="js/java-level19.js"></script>
+  <script src="js/java-level20.js"></script>
+  <script src="js/js-level1.js"></script>
+  <script src="js/js-level2.js"></script>
+  <script src="js/js-level3.js"></script>
+  <script src="js/js-level4.js"></script>
+  <script src="js/js-level5.js"></script>
+  <script src="js/js-level6.js"></script>
+  <script src="js/js-level7.js"></script>
+  <script src="js/js-level8.js"></script>
+  <script src="js/js-level9.js"></script>
+  <script src="js/js-level10.js"></script>
+  <script src="js/js-level11.js"></script>
+  <script src="js/sims-recursion-js.js"></script>
+  <script src="js/js-level12.js"></script>
+  <script src="js/js-level13.js"></script>
+  <script src="js/js-level14.js"></script>
+  <script src="js/js-level15.js"></script>
+  <script src="js/js-level16.js"></script>
+  <script src="js/js-level17.js"></script>
+  <script src="js/js-level18.js"></script>
+  <script src="js/js-level19.js"></script>
+  <script src="js/js-level20.js"></script>
+  <script src="js/py-level1.js"></script>
+  <script src="js/py-level2.js"></script>
+  <script src="js/py-level3.js"></script>
+  <script src="js/py-level4.js"></script>
+  <script src="js/py-level5.js"></script>
+  <script src="js/py-level6.js"></script>
+  <script src="js/py-level7.js"></script>
+  <script src="js/py-level8.js"></script>
+  <script src="js/py-level9.js"></script>
+  <script src="js/py-level10.js"></script>
+  <script src="js/py-level11.js"></script>
+  <script src="js/sims-recursion-python.js"></script>
+  <script src="js/py-level12.js"></script>
+  <script src="js/py-level13.js"></script>
+  <script src="js/py-level14.js"></script>
+  <script src="js/py-level15.js"></script>
+  <script src="js/py-level16.js"></script>
+  <script src="js/py-level17.js"></script>
+  <script src="js/py-level18.js"></script>
+  <script src="js/py-level19.js"></script>
+  <script src="js/py-level20.js"></script>
+  <script src="js/php-level1.js"></script>
+  <script src="js/php-level2.js"></script>
+  <script src="js/php-level3.js"></script>
+  <script src="js/php-level4.js"></script>
+  <script src="js/php-level5.js"></script>
+  <script src="js/php-level6.js"></script>
+  <script src="js/php-level7.js"></script>
+  <script src="js/php-level8.js"></script>
+  <script src="js/php-level9.js"></script>
+  <script src="js/php-level10.js"></script>
+  <script src="js/php-level11.js"></script>
+  <script src="js/sims-recursion-php.js"></script>
+  <script src="js/php-level12.js"></script>
+  <script src="js/php-level13.js"></script>
+  <script src="js/php-level14.js"></script>
+  <script src="js/php-level15.js"></script>
+  <script src="js/php-level16.js"></script>
+  <script src="js/php-level17.js"></script>
+  <script src="js/php-level18.js"></script>
+  <script src="js/php-level19.js"></script>
+  <script src="js/php-level20.js"></script>
+  <!-- ===== Contenido AUTOGENERADO desactivado (no sigue nuestro estilo) =====
+       Niveles 17-32 (C/Java/JS/Python/PHP) + MySQL y Pseudocódigo 1-32 estaban
+       generados con una plantilla fija (output→fill→mc→code) sin compare/explica,
+       con distractores de relleno y salidas falsas. Se ocultan hasta rehacerlos a
+       mano con nuestro estilo. Mientras tanto, el mapa los muestra como
+       "🔒 Próximamente". Para reactivarlos, descomenta estas líneas.
+  <script src="js/intermediate-levels.js"></script>
+  <script src="js/senior-levels.js"></script>
+  <script src="js/mysql-levels.js"></script>
+  <script src="js/pseudo-levels.js"></script>
+  ====================================================================== -->
+  <script src="js/checker.js"></script>
+  <script src="js/game.js?v=rework-1"></script>
+  <script src="js/simulator.js"></script>
+</body>
+</html>
